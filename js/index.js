@@ -22,7 +22,7 @@ if (!canvasContext) throw Error(`Issue initializing Canvas Context`)
 configureBrush(canvasContext)
 
 const pencilButton = getById('pencil')
-const fillButton = getById('fill')
+// const fillButton = getById('fill')
 const eraserButton = getById('eraser')
 const colorPicker = getById('colorPicker')
 
@@ -57,9 +57,7 @@ colorPicker.addEventListener('input', () => {
 function setActiveTool(tool) {
   activeAction = tool
   activeToolLabel.textContent = `Tool: ${tool[0].toUpperCase()}${tool.slice(1)}`
-  ;[pencilButton, eraserButton, fillButton].forEach((btn) =>
-    btn.classList.remove('active')
-  )
+  ;[pencilButton, eraserButton].forEach((btn) => btn.classList.remove('active'))
   getById(tool).classList.add('active')
   brushSize.value = 25
   brushSizeValue.textContent = brushSize.value
@@ -71,11 +69,11 @@ pencilButton.onclick = (e) => {
   activeAction = 'pencil'
 }
 
-fillButton.onclick = (e) => {
-  setActiveTool('fill')
-  previousAction = activeAction
-  activeAction = 'fill'
-}
+// fillButton.onclick = (e) => {
+//   setActiveTool('fill')
+//   previousAction = activeAction
+//   activeAction = 'fill'
+// }
 
 eraserButton.onclick = (e) => {
   setActiveTool('eraser')
@@ -103,14 +101,14 @@ canvasObject.addEventListener('mousemove', (e) => {
       canvasContext,
       { globalCompositeOperation: 'destination-out' },
       { x, y, lastX, lastY },
-      { color: 'white', size: brushSize?.value }
+      { color: 'white', size: brushSize?.value },
     )
   } else if (activeAction === 'pencil') {
     drawPixel(
       canvasContext,
       { globalCompositeOperation: 'source-over' },
       { x, y, lastX, lastY },
-      { color: colorPicker?.value, size: brushSize?.value }
+      { color: colorPicker?.value, size: brushSize?.value },
     )
   }
 
